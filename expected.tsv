@@ -1,0 +1,13 @@
+type	LFixture;
+type	Ljava/lang/Object;
+type	Ljava/lang/Throwable;
+type	V
+type	[I
+class	LFixture;	Ljava/lang/Object;	1
+method	LFixture;	<init>()V	10001
+invoke	LFixture;	<init>()V	Ljava/lang/Object;-><init>()V
+method	LFixture;	run()V	9
+invoke	LFixture;	run()V	LFixture;->sink([I)V
+catch	LFixture;	run()V	Ljava/lang/Throwable;
+method	LFixture;	sink([I)V	109
+complete	1	2
