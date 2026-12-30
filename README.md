@@ -25,6 +25,14 @@ hexadecimal access flags. Invoke and catch rows name the actual containing
 method. The last row gives class and code item counts. A symbol in the
 string table alone cannot establish a call or a definition.
 
+Use `build/read-dex --operations classes.dex` for Activity checks that
+distinguish a superclass dispatch from another call to the same target.
+The [additional rows](operations.tsv) have four columns. The opcode name
+is followed by the containing class, method signature and referenced type
+(`new-instance`, `check-cast`) or method (`invoke-super`, `invoke-super/range`).
+Super calls also retain their ordinary `invoke` row. Only decoded instructions
+are reported. The fixture places a matching literal in an operand as a control.
+
 ## Scope
 
 This is a bounded structural reader for standalone DEX 035, with a 64 MiB

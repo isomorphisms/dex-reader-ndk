@@ -115,6 +115,9 @@ static void check_arguments(const struct dex_body *body, uint32_t first,
     if (count > body->outgoing || count != method_words(index) + has_receiver)
         fail("invalid invoke argument word count");
     printf("invoke\t%s\t%s\t%s\n", body->owner, body->signature, method_ref(index));
+    if (report_operations && (opcode == 0x6f || opcode == 0x75))
+        printf("%s\t%s\t%s\t%s\n", range ? "invoke-super/range" : "invoke-super",
+               body->owner, body->signature, method_ref(index));
 }
 
 static void check_instruction(const struct dex_body *body, uint32_t pc)
@@ -191,6 +194,9 @@ static void check_instruction(const struct dex_body *body, uint32_t pc)
             op == 0x61 || op == 0x68);
         if (op >= 0xd8) check_register(body, second & 255, 0);
     }
+    if (report_operations && (op == 0x1f || op == 0x22))
+        printf("%s\t%s\t%s\t%s\n", op == 0x1f ? "check-cast" : "new-instance",
+               body->owner, body->signature, type_ref(second));
 }
 
 /* try_item.handler_off is relative to the start of the encoded list,

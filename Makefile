@@ -29,6 +29,11 @@ check: $(OUT)/read-dex $(OUT)/fixture $(OUT)/mutate
 	"$(OUT)/fixture" "$(CASE)/valid.dex"
 	"$(OUT)/read-dex" "$(CASE)/valid.dex" > "$(CASE)/records.tsv"
 	cmp expected.tsv "$(CASE)/records.tsv"
+	"$(OUT)/read-dex" --operations "$(CASE)/valid.dex" > "$(CASE)/extended.tsv"
+	grep -E '^(new-instance|check-cast|invoke-super)' "$(CASE)/extended.tsv" > "$(CASE)/operations.tsv"
+	cmp operations.tsv "$(CASE)/operations.tsv"
+	grep -Ev '^(new-instance|check-cast|invoke-super)' "$(CASE)/extended.tsv" > "$(CASE)/ordinary.tsv"
+	cmp expected.tsv "$(CASE)/ordinary.tsv"
 	$(call reject,opcode,invalid DEX 035 opcode)
 	$(call reject,branch,invalid DEX branch target)
 	$(call reject,invoke,invalid invoke argument word count)

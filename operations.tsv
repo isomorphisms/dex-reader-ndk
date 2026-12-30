@@ -1,0 +1,4 @@
+new-instance	LFixture;	test()V	Ljava/lang/Object;
+check-cast	LFixture;	test()V	Ljava/lang/Object;
+invoke-super	LFixture;	test()V	Ljava/lang/Object;->finalize()V
+invoke-super/range	LFixture;	test()V	Ljava/lang/Object;->finalize()V

@@ -18,6 +18,7 @@ static uint32_t *argument_words;
 static unsigned char *defined_methods, *defined_fields, *defined_types;
 static uint32_t code_count, expected_codes;
 static size_t allocated;
+static int report_operations;
 
 static _Noreturn void fail(const char *reason)
 {
@@ -317,8 +318,9 @@ static void read_classes(void)
 
 int main(int argc, char **argv)
 {
-    if (argc != 2) fail("usage: read-dex FILE.dex");
-    FILE *input ← fopen(argv[1], "rb");
+    report_operations ← argc == 3 && !strcmp(argv[1], "--operations");
+    if (argc != 2 && !report_operations) fail("usage: read-dex [--operations] FILE.dex");
+    FILE *input ← fopen(argv[argc - 1], "rb");
     if (!input || fseek(input, 0, SEEK_END)) fail("cannot open DEX");
     long size ← ftell(input);
     if (size < 112 || size > 64 * 1024 * 1024) fail("DEX file size outside reader profile");
