@@ -10,4 +10,8 @@ method	LFixture;	run()V	9
 invoke	LFixture;	run()V	LFixture;->sink([I)V
 catch	LFixture;	run()V	Ljava/lang/Throwable;
 method	LFixture;	sink([I)V	109
-complete	1	2
+method	LFixture;	test()V	1
+invoke	LFixture;	test()V	Ljava/lang/Object;-><init>()V
+invoke	LFixture;	test()V	Ljava/lang/Object;->finalize()V
+invoke	LFixture;	test()V	Ljava/lang/Object;->finalize()V
+complete	1	3
